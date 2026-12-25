@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Обзор</h1>
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.total }}</div><div class="muted">всего пользователей</div></div>
+  <div class="card"><div class="num">{{ stats.today }}</div><div class="muted">новых за сегодня</div></div>
+  <div class="card"><div class="num danger">{{ stats.banned }}</div><div class="muted">забанено</div></div>
+</div>
+<p class="muted">База данных: {{ db_path }}</p>
+{% endblock %}
