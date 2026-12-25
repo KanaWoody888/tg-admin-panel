@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Рассылка</h1>
+<p>Получателей: <b>{{ recipients }}</b></p>
+<form method="post">
+  <textarea name="text" rows="8" placeholder="Текст сообщения для всех пользователей"></textarea>
+  <button class="btn" type="submit">📢 Отправить всем</button>
+</form>
+<p class="muted">Забаненные пользователи рассылку не получают.</p>
+{% endblock %}
