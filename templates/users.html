@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Пользователи <span class="muted">({{ users|length }})</span></h1>
+{% if users %}
+<table>
+  <tr><th>ID</th><th>Имя</th><th>Username</th><th>Регистрация</th><th>Статус</th><th></th></tr>
+  {% for u in users %}
+  <tr>
+    <td><code>{{ u.user_id }}</code></td>
+    <td>{{ u.first_name or "—" }}</td>
+    <td>{% if u.username %}@{{ u.username }}{% else %}—{% endif %}</td>
+    <td>{{ u.joined_at }}</td>
+    <td>{% if u.is_banned %}<span class="badge banned">забанен</span>{% else %}<span class="badge ok">активен</span>{% endif %}</td>
+    <td class="actions">
+      {% if u.is_banned %}
+      <form method="post" action="{{ url_for('unban_user', user_id=u.user_id) }}"><button class="btn small">✅ Разбанить</button></form>
+      {% else %}
+      <form method="post" action="{{ url_for('ban_user', user_id=u.user_id) }}"><button class="btn small danger">🚫 Забанить</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">Пока никого нет. Запусти бота — пользователи появятся здесь.</p>
+{% endif %}
+{% endblock %}
